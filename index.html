@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daylia Minyu</title>
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+   tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'primary': '#0284c7',   /* Biru Royal */
+          'secondary': '#1e3a8a', /* Biru Gelap/Hitam */
+          'accent': '#000000',    /* Hitam */
+          'background': '#F0F9FF', /* Biru Sangat Muda */
+        },
+        keyframes: {
+          pulseShadow: {
+            '0%, 100%': { boxShadow: '0 0 0 0 rgba(34, 197, 94, 0.7)' },
+            '50%': { boxShadow: '0 0 0 12px rgba(34, 197, 94, 0)' },
+          },
+          slideIn: {
+            '0%': { transform: 'translateY(20px)', opacity: '0' },
+            '100%': { transform: 'translateY(0)', opacity: '1' },
+          },
+          fadeInOut: {
+            '0%, 100%': { opacity: '0' },
+            '10%, 90%': { opacity: '1' },
+          },
+          baraGlow: {
+            '0%': { textShadow: '0 0 3px #660000, 0 0 6px #990000, 0 0 10px #cc3300' },
+            '100%': { textShadow: '0 0 6px #ff0000, 0 0 12px #ff3300, 0 0 18px #ff6600' },
+          },
+          shake: {
+            '0%, 100%': { transform: 'translateX(0)' },
+            '20%, 60%': { transform: 'translateX(-5px)' },
+            '40%, 80%': { transform: 'translateX(5px)' },
+          }
+        },
+        animation: {
+          pulseShadow: 'pulseShadow 2s infinite',
+          slideIn: 'slideIn 0.8s ease-out',
+          fadeInOut: 'fadeInOut 3.5s ease-in-out infinite',
+          baraGlow: 'baraGlow 0.8s infinite alternate',
+          shake: 'shake 0.5s ease-in-out',
+        }
+      }
+    }
+  }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    body {
+      background: linear-gradient(rgba(185, 121, 49, 0), rgba(185, 121, 49, 0)),  
+                  url('background.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+      font-family: 'Poppins', sans-serif;
+    }
+    /* Outline hitam untuk semua tulisan h2 */
+    h2 {
+      -webkit-text-stroke: 0.7px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        -1px -1px 0 #000000,
+         1px -1px 0 #000000,
+        -1px  1px 0 #000000,
+         1px  1px 0 #000000;
+    }
+    .section-title {
+      border-bottom: 3px solid #c94daa;
+      padding-bottom: 8px;
+      display: inline-block;
+      animation: slideIn 1s ease-out;
+      font-size: 1rem;
+      margin: 30px 0 20px;
+      color: #000000;
+    }
+    .testimonial-slider {
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .slides-wrapper {
+      display: flex;
+      transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .slide-item {
+      min-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+    }
+    .floating-chat {
+      position: fixed;
+      bottom: 80px; /* Above the sticky CTA */
+      left: 10px;
+      background-color: #ffffff;
+      color: #333;
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 0.8rem;
+      display: none;
+      z-index: 9999;
+      max-width: 200px;
+      animation: fadeInOut 5s ease-in-out;
+    }
+    .slot-terbatas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: linear-gradient(45deg, #ff6b6b, #e74c3c);
+      color: white;
+      padding: 10px 40px;
+      font-weight: bold;
+      font-size: 14px;
+      transform: rotate(-45deg) translate(-30px, -30px);
+      transform-origin: top left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      border: 2px solid white;
+      z-index: 100;
+    }
+    .video-container video {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+    }
+    /* Set the glow for the discount text */
+    .bara-glow {
+      animation: baraGlow 0.8s infinite alternate;
+      font-weight: 800;
+      font-size: 2.25rem; /* text-4xl */
+      color: #b91c1c; /* red-700 */
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 3000px;
+      text-align: left;
+    }
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .countdown-item {
+      background-color: #fef3c7; /* yellow-100 */
+      color: #b45309; /* amber-800 */
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+      min-width: 60px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }  
+    .countdown-item span {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .countdown-item small {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+  
+  <!-- Floating Testimonials (Testi Berjalan) -->
+  <div id="chat1" class="floating-chat hidden md:block">💬 “Awalnya ragu, ternyata dibimbing dari nol sampai bisa! -Dinda”</div>
+  <div id="chat2" class="floating-chat hidden md:block">💬 “Dapet bahan promosi lengkap tinggal upload doang!” -Rani</div>
+  <div id="chat3" class="floating-chat hidden md:block">💬 “Cuma modal HP dan kuota udah bisa bisnis online!” -Adit</div>
+  <div id="chat4" class="floating-chat hidden md:block">💬 “Modal kecil, hasil gede. Seriusan ini peluang bagus banget!” -Intan</div>
+  <div id="chat5" class="floating-chat hidden md:block">💬 “Dikasih caption, gambar, video. Tinggal upload aja!” -Surya</div>
+
+  <!-- Header Section -->
+  <header class="bg-primary text-white p-6 shadow-xl relative overflow-hidden rounded-b-xl">
+    <div class="flex flex-col items-center pt-8 pb-4">
+      <!-- Logo Placeholder -->
+      <img src="logo.png" alt="Logo Daylia Minyu" class="w-28 h-28 rounded-full border-secondary animate-bounce" />
+      
+      <h1 class="text-3xl sm:text-4xl font-extrabold mt-4 mb-2 tracking-wide animate-slideIn text-center">
+        WELCOME TO <br><span class="text-accent">Daylia Minyu</span>
+      </h1>
+      
+      <div class="text-center mt-4 p-3 bg-white text-primary rounded-lg shadow-inner">
+        <h2 class="text-lg font-semibold mb-1">Total Member Aktif:</h2>
+        <div id="counter" class="text-4xl font-bold text-secondary">0</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Link Akun Telegram & Channel WA Testimoni -->
+  <div style="text-align: center; font-family: 'Poppins', sans-serif; margin-top: 24px; padding: 0 16px; font-size: 16px; color: #333;">
+    <p class="mb-3">Sebelum join, silakan cek akun Telegram resmi &amp; testimoni kami di Channel WhatsApp:</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="https://t.me/DayliaMinyu00" target="_blank"
+         style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: linear-gradient(135deg, #229ED9, #0088cc); color: #fff; font-weight: 600; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: all 0.3s ease;">
+        <i class="fab fa-telegram-plane"></i> @DayliaMinyu00
+      </a>
+      <a href="https://whatsapp.com/channel/0029VbDqvojK5cDO0aPU8X2n" target="_blank"
+         style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; font-weight: 600; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: all 0.3s ease;">
+        <i class="fab fa-whatsapp"></i> CHANNEL TESTIMONI WA
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container mx-auto p-4 space-y-12">
+    <section>
+      <h3 class="text-center bg-white p-6 rounded-xl shadow-lg border-t-4 border-secondary transform hover:scale-[1.01] transition duration-300 animate-slideIn font-bold text-lg">
+        SUKSES USIA MUDA🏆 KERJA LEWAT HP BISA HASILKAN 500RB-2JUTA/HARI
+      </h3>
+      <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300 mt-4">
+        <div class="card">
+          <p>Cape nyari lowongan kerja kesana kemari ???
+          Sini yukk 🙌🏻 JOIN BISNIS aku, ga perlu kemana mana, ga perlu keluar rumah bahkan keluar kamar pun ga perlu 🙀
+          KERJA CUMAN LEWAT HP 📲 BISA HASILKAN 500k-2Jt/HARI</p>
+          <br>
+          <p>Hallo 👋🏻👋🏻 perkenalkan saya owner dari <strong>Daylia Minyu (@DayliaMinyu00)</strong> yang akan membimbing kalian untuk mendapatkan 500K-2Jt/hari.
+          Silahkan simak penjelasan dibawah ini untuk info lebih lengkap akan dijelaskan setelah FIX JOIN 🙌🏻</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA & Promo Section (DITAMBAH COUNTDOWN TIMER) -->
+    <section class="text-center bg-white p-6 rounded-xl shadow-lg border-t-4 border-secondary transform hover:scale-[1.01] transition duration-300 animate-slideIn">
+      <h2 class="section-title text-3xl font-bold text-primary mb-4">
+        🔥 <span class="text-red-600">PROMO</span> Join Hari Ini!
+      </h2>
+      
+      <div class="text-2xl font-medium mb-2">
+        <span class="line-through text-gray-500">Rp350.000</span>
+      </div>
+      <div class="text-red-700 mb-4">
+        <span class="bara-glow">Rp55.000</span>
+      </div>
+      
+      <p class="text-xl font-semibold text-red-600 mb-4 animate-pulse">
+        💥 Diskon spesial hanya tersisa untuk <strong>10 Orang Pertama</strong>!
+      </p>
+
+      <!-- COUNTDOWN TIMER BARU -->
+      <section>
+        <h2 class="section-title">🔥 Promo Spesial Berakhir Dalam:</h2>
+        <div id="countdown" style="font-size: 2rem; font-weight: bold; color: #e63946; margin-top: 10px;"></div>
+        <p style="margin-top: 10px; color: #555;">Jangan sampai kelewatan! Harga akan kembali normal ke <del>Rp350.000</del></p>
+      </section>
+      
+      <!-- Main CTA Button -->
+      <a href="https://wa.me/6287753277584?text=Halo%20kak,%20saya%20mau%20FIX%20JOIN%20Daylia%20Minyu" target="_blank" class="inline-block mt-6 px-8 py-4 bg-secondary text-white font-extrabold text-xl rounded-full shadow-2xl hover:bg-green-600 transition duration-300 animate-pulseShadow">
+        ✅ SAYA MAU JOIN SEKARANG!
+      </a>
+    </section>
+
+    <section class="animate-slideIn">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-bold text-primary mb-4">PENGERTIAN BISNIS</h3>
+          <p class="text-gray-700 mb-4">Bisnis ini bergerak di bidang online, cara kerjanya hanya mengandalkan handphone dan internet saja.</p>
+          <p class="font-semibold text-primary">Cocok untuk pemula yang:</p>
+          <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+            <li>Introvert</li>
+            <li>Belum ada pengalaman</li>
+            <li>Mager hanya dirumah aja</li>
+            <li>Gaptek</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary">
+          <h3 class="text-2xl font-bold text-primary mb-6"><strong>KEUNTUNGAN GABUNG</strong></h3>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700 font-semibold text-lg">Penghasilan 500rb - 3jt/hari.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700">Diajarkan strategi marketing dari nol.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700">Full bimbingan pusat dan private.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700">Kerja hanya lewat HP tanpa keluar rumah.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700">Kerja dimanapun dan kapanpun (Fleksibel).</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700 italic text-blue-600 font-medium">Dibocorkan Tips and Trik agar bisnis kamu berkembang pesat.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700"><strong>1000% balik modal berlipat-lipat.</strong></span>
+            </li>
+            <li class="flex items-start">
+              <span class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                <i class="fas fa-check text-green-600 text-xs"></i>
+              </span>
+              <span class="text-gray-700">Bisnis Halal dan terpercaya sejak 2020.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manfaat dengan Ikon Baru -->
+    <section class="animate-slideIn">
+      <h2 class="section-title text-2xl font-bold text-primary mb-8">Mengapa Daylia Minyu Pilihan Tepat?</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-wallet text-4xl text-accent mb-3 animate-shake"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Potensi Jutaan</h3>
+          <p class="text-gray-600">Potensi Penghasilan 300rb - 2jt/hari. Modal kembali berlipat ganda.</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-graduation-cap text-4xl text-accent mb-3"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Bimbingan Seumur Hidup</h3>
+          <p class="text-gray-600">Full bimbingan pusat dan private, diajarkan strategi marketing dari nol sampai sukses.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-home text-4xl text-accent mb-3"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Kerja Fleksibel</h3>
+          <p class="text-gray-600">Kerja lewat HP, dimanapun dan kapanpun. Tanpa harus keluar rumah.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-star text-4xl text-accent mb-3"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Tanpa Syarat Sulit</h3>
+          <p class="text-gray-600">Tanpa nunjukin muka, tanpa minimum Followers, tanpa KTP/ATM, dan tanpa target.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-hand-holding-usd text-4xl text-accent mb-3"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Keuntungan Penuh</h3>
+          <p class="text-gray-600">Semua penghasilan 100% milik kamu sepenuhnya tanpa bagi hasil kepada siapapun.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-accent text-center transform hover:scale-105 transition duration-300">
+          <i class="fas fa-certificate text-4xl text-accent mb-3"></i>
+          <h3 class="text-xl font-bold text-primary mb-2">Halal &amp; Legal</h3>
+          <p class="text-gray-600">Bisnis anti Riba, bukan MLM/Money Game. Legalitas resmi tersedia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Bisnis Utama Section -->
+    <section class="animate-slideIn">
+      <h2 class="section-title text-2xl font-bold text-primary mb-6">
+        🎖️ Kalo udah join kamu dapat 4 Bisnis utama :
+      </h2>
+
+      <div class="space-y-4">
+        <!-- 1. Agen Bisnis -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <button class="faq-question w-full p-4 text-left bg-primary text-white font-bold text-lg hover:bg-blue-800 transition duration-300 flex justify-between items-center" onclick="toggleFaq(this)">
+            1. Agen Bisnis
+            <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700 space-y-3">
+              <p><strong>AGEN BISNIS</strong> adalah bisnis online yang di dalamnya terdapat kontak supplier tangan pertama mulai dari fashion, alat rumah tangga, kpop-stuff, otomotif, dll dengan harga sangat murah.</p>
+              <p>Kamu bisa jual kembali dengan keuntungan lebih besar 💰</p>
+              <p>Isi dalamnya lengkap banget ya kak 👇</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Semua fasilitas bisnis</li>
+                <li>Tips &amp; trik sukses berbisnis</li>
+                <li>100++ link kontak supplier langsung dari pabrik</li>
+              </ul>
+              <p class="font-semibold text-blue-600">Intinya semua yang dibutuhkan untuk mulai bisnis sudah tersedia 🙏</p>
+              <p>Detail lengkap dijelaskan setelah join ya kak 😊</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Online Shop -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <button class="faq-question w-full p-4 text-left bg-primary text-white font-bold text-lg hover:bg-blue-800 transition duration-300 flex justify-between items-center" onclick="toggleFaq(this)">
+            2. Online Shop
+            <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700 space-y-3">
+              <p><strong>ONLINE SHOP</strong> terbagi menjadi 2:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li><strong>Dropshipper</strong> → Jual tanpa stok barang</li>
+                <li><strong>Reseller</strong> → Jual dengan stok barang</li>
+              </ul>
+              <p>Supplier sudah disediakan dan lengkap banget ya kak 🫶</p>
+              <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                <p><strong>Contoh Perhitungan:</strong></p>
+                <p>Harga supplier: 10rb</p>
+                <p>Kamu jual: 50rb</p>
+                <p>Untung: 30rb x 20pcs = 600rb/hari</p>
+                <p>600rb x 30 hari = 18jt/bulan 😭🔥</p>
+              </div>
+              <p>Barang lengkap: sepatu, tas, baju, skincare, make up, alat motor, dll 💖</p>
+              <p>Sudah disediakan 100++ link supplier + caption promosi + cara jualan + strategi marketing 😍</p>
+              <p class="font-semibold text-green-600">Setelah join langsung masuk grup bimbingan sampai sukses 🫶</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Agen Kuota & Pulsa -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <button class="faq-question w-full p-4 text-left bg-primary text-white font-bold text-lg hover:bg-blue-800 transition duration-300 flex justify-between items-center" onclick="toggleFaq(this)">
+            3. Bisnis Agen Kuota &amp; Pulsa
+            <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700 space-y-3">
+              <p><strong>AGEN KUOTA PULSA</strong> adalah bisnis jualan kuota internet, pulsa, token listrik, top up game, shopeepay dan lainnya dalam satu aplikasi 📱</p>
+              <p>Semua orang butuh kuota internet kan? Jadi peluangnya besar banget 😉</p>
+              <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                <p><strong>Contoh Harga Modal:</strong></p>
+                <p>5rb → 5.685</p>
+                <p>10rb → 10.375</p>
+                <p>20rb → 20.250</p>
+              </div>
+              <p>Murah banget kan? 😭🤤</p>
+              <p>Kamu bisa jual lagi dan ambil keuntungan sendiri ❤️</p>
+              <p class="font-semibold text-red-600">Peluang besar, jangan kebanyakan mikir langsung action aja 🔥</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Bisnis Agen Kebsos -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <button class="faq-question w-full p-4 text-left bg-primary text-white font-bold text-lg hover:bg-blue-800 transition duration-300 flex justify-between items-center" onclick="toggleFaq(this)">
+            4. Bisnis Agen Kebsos
+            <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700 space-y-3">
+              <p>Disini kamu bisa jualan <strong>Followers semua sosial media</strong> 👇</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Instagram (Like, Komentar, Followers)</li>
+                <li>TikTok (Followers, View, Like)</li>
+                <li>Dan sosial media lainnya</li>
+              </ul>
+              <p class="font-semibold text-green-600">Keuntungan FULL 100% untuk kamu 🥰</p>
+              <p>Sudah termasuk pendaftaran gratis dari Daylia Minyu 🙏</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Slider -->
+    <section class="animate-slideIn">
+      <h2 class="section-title text-2xl font-bold text-primary mb-6">Testimoni Member Sukses</h2>
+      <div class="testimonial-slider bg-white p-4 rounded-xl shadow-xl border border-gray-100">
+        <div class="slides-wrapper" id="testimonial-slides">
+          <div class="slide-item"><img src="testi1.jpg" alt="Testimoni 1" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+          <div class="slide-item"><img src="testi2.jpg" alt="Testimoni 2" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+          <div class="slide-item"><img src="testi3.jpg" alt="Testimoni 3" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+          <div class="slide-item"><img src="testi4.jpg" alt="Testimoni 4" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+          <div class="slide-item"><img src="testi5.jpg" alt="Testimoni 5" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div> 
+          <div class="slide-item"><img src="testi6.jpg" alt="Testimoni 6" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+          <div class="slide-item"><img src="testi7.jpg" alt="Testimoni 7" class="w-full max-w-xs h-auto rounded-lg shadow-md" /></div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="https://whatsapp.com/channel/0029VbDqvojK5cDO0aPU8X2n" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white font-bold rounded-full shadow-lg hover:bg-green-700 transition duration-300">
+          <i class="fab fa-whatsapp text-xl"></i> Lihat Testimoni Lainnya di Channel WA
+        </a>
+      </div>
+    </section>
+
+    <!-- CARA JOIN SECTION -->
+    <section class="animate-slideIn mt-12">
+      <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-red-600 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-center text-red-600 mb-6">
+          CARA JOIN ✅
+        </h2>
+
+        <div class="space-y-4 text-gray-700">
+          <p class="font-semibold text-lg text-center">
+            Fix join PROMO <span class="text-red-600 font-bold">Rp55.000</span>
+          </p>
+
+          <p class="text-center">
+            Silahkan transfer biaya pendaftaran ke salah satu nomor dibawah ini :
+          </p>
+
+          <div class="bg-gray-50 p-4 rounded-lg border space-y-3">
+            <p>🌷 <strong>Transfer DANA</strong><br>087747271339<br>(Yulia Puspita Sari)</p>
+            <p>🌷 <strong>SHOPEEPAY</strong><br>087747271339<br>(Yulia Puspita Sari)</p>
+            <p>🌷 <strong>GOPAY</strong><br>087747271339<br>(Yulia Puspita Sari)</p>
+          </div>
+
+          <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 text-center">
+            <p class="font-bold text-lg">
+              ISI sebesar 55k (PROMO)
+            </p>
+            <p class="line-through text-gray-500">Normal 350k</p>
+          </div>
+
+          <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+            <p class="font-semibold text-red-600">
+              Jangan lupa kirim bukti transfer ya 🙏
+            </p>
+            <p class="font-bold text-red-700">
+              No bukti = No proses ‼️
+            </p>
+          </div>
+
+          <p>
+            Cara pemakaian aplikasi dijelaskan setelah transfer,
+            <strong>full bimbingan sampai bisa.</strong>
+          </p>
+
+          <div class="bg-gray-100 p-3 rounded-lg text-sm">
+            <p><strong>NOTE:</strong> Fix join = setuju. No refund.</p>
+          </div>
+
+          <div class="text-center mt-4">
+            <p class="font-bold text-red-600">
+              PROMO 55rb HANYA BERLAKU BUAT YANG TRANSFER HARI INI :)
+            </p>
+            <p class="mt-2 text-lg font-semibold text-green-600">
+              Ditunggu kabar baiknya ✨ Semoga bisa sukses bareng 🏆
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIAP UBAH HIDUPMU -->
+    <section class="animate-slideIn mt-12">
+      <div class="text-center bg-gradient-to-r from-red-600 to-pink-600 text-white p-8 rounded-xl shadow-2xl max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4 animate-pulse">
+          🔥 SIAP UBAH HIDUPMU? 🔥
+        </h2>
+        <p class="text-lg font-medium">
+          Kesempatan tidak datang dua kali.  
+          Hari ini kamu pilih berubah, atau tetap di posisi yang sama?
+        </p>
+        <p class="mt-4 font-semibold text-yellow-300">
+          Keputusan kecil hari ini bisa mengubah hidupmu selamanya ✨
+        </p>
+      </div>
+    </section>
+
+    <section class="text-center animate-slideIn" style="margin-top: 40px; padding: 30px; background-color: #f0f9ff; border-radius: 20px; border: 2px dashed #3b82f6;">
+      <h2 class="text-2xl font-bold text-blue-800 mb-4" style="border-bottom: 3px solid #3b82f6; display: inline-block; padding-bottom: 5px;">
+        <i class="fas fa-check-circle mr-2"></i>Cek Surat Legalitas
+      </h2>
+      
+      <p class="text-gray-700 max-w-lg mx-auto mb-6">
+        Untuk memastikan keamanan dan keaslian usaha kami, Anda dapat memeriksa dokumen hukum dan surat resmi melalui tautan di bawah ini:
+      </p>
+      
+      <div style="margin-top: 10px;">
+        <a href="https://ptp.ahu.go.id/sertifikat?id=43cc0d7e68461028b42666524b0eba84:2b37b4d54c5afe0bc7025343ecccba09" 
+           target="_blank" 
+           style="display: inline-block; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); transition: all 0.3s ease;">
+           <i class="fas fa-file-shield mr-2"></i> BUKA SURAT LEGALITAS
+        </a>
+      </div>
+      
+      <p class="mt-4 text-sm text-blue-600 font-medium">
+        <i class="fas fa-info-circle mr-1"></i> Dokumen resmi dalam format PDF/Docs
+      </p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="animate-slideIn">
+      <h2 class="section-title text-2xl font-bold text-primary mb-6">❓ FAQ - Pertanyaan yang Sering Diajukan</h2>
+      <div class="space-y-3" id="faq-list">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+          <button class="faq-question w-full p-4 text-left bg-gray-50 text-primary font-semibold flex justify-between items-center hover:bg-gray-100 transition duration-200" onclick="toggleFaq(this)">
+            Apa bisnis ini aman dan legal?
+            <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700">
+              Ya, bisnis ini memiliki legalitas yang bisa kamu cek langsung melalui <a href="https://docs.google.com/document/d/1P-9LXxF2QNFGvqD9_aUi6izz4EjTG1JEOoY2VucoHcE/edit?usp=drivesdk" target="_blank" class="text-secondary hover:underline font-bold">surat resmi kami di sini</a>. Kami 100% amanah.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+          <button class="faq-question w-full p-4 text-left bg-gray-50 text-primary font-semibold flex justify-between items-center hover:bg-gray-100 transition duration-200" onclick="toggleFaq(this)">
+            Berapa biaya untuk join? <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700">
+              Harga normal <strong>Rp350K</strong>, tapi saat ini sedang promo hanya <strong>Rp55K</strong> saja! Biaya ini hanya <strong>1x seumur hidup</strong>.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+          <button class="faq-question w-full p-4 text-left bg-gray-50 text-primary font-semibold flex justify-between items-center hover:bg-gray-100 transition duration-200" onclick="toggleFaq(this)">
+            Bagaimana jika saya pemula atau Gaptek? <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700">
+              Jangan khawatir! Anda akan mendapatkan <strong>full bimbingan</strong> dan pendampingan, mulai dari class bimbingan hingga konsultasi private, sampai Anda benar-benar paham dan sukses.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+          <button class="faq-question w-full p-4 text-left bg-gray-50 text-primary font-semibold flex justify-between items-center hover:bg-gray-100 transition duration-200" onclick="toggleFaq(this)">
+            Apa ada target dan harus bagi hasil? <span class="transform rotate-0 transition duration-300">▼</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="p-4 text-gray-700">
+              Tidak ada target penjualan sama sekali. Anda bebas bekerja sesuai waktu luang Anda. Yang terbaik, <strong>penghasilan 100% milik Anda!</strong> Tidak ada bagi hasil dengan pihak Daylia Minyu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAJIB DIPERHATIKAN SECTION -->
+    <section class="animate-slideIn mt-12">
+      <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-black max-w-2xl mx-auto">
+        <h3 class="text-2xl font-extrabold text-center text-black mb-6">
+          WAJIB DIPERHATIKAN!
+        </h3>
+        <div class="space-y-3 text-gray-800 font-medium">
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Bukan judi online.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Bukan money game / MLM.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Bukan bisnis abal-abal.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Tanpa target penjualan.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Tanpa KTP.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Tanpa bagi hasil.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Tanpa tuntutan waktu.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Tanpa install aplikasi.</div>
+          <div class="bg-red-50 p-3 rounded-lg border border-red-200">❌ Bukan investasi.</div>
+        </div>
+        <div class="mt-6 text-center">
+          <p class="font-semibold text-green-600 text-lg">
+            Fokus ke bisnis real, jelas, dan dibimbing sampai bisa ✅
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="text-center bg-primary p-8 rounded-xl shadow-2xl">
+      <h2 class="text-3xl font-bold text-white mb-4">🚀 SIAP GABUNG SEKARANG?</h2>
+      <p class="text-white text-lg max-w-xl mx-auto mb-6">
+        Jangan biarkan kesempatan emas ini hilang. Buktikan sendiri potensi penghasilan Anda!
+      </p>
+      <a href="https://wa.me/6287753277584?text=FIX%20JOIN%20Daylia%20Minyu" target="_blank" class="inline-block px-10 py-4 bg-secondary text-white font-extrabold text-2xl rounded-full shadow-2xl hover:bg-green-500 transition duration-300 animate-pulseShadow">
+        📩 KETIK: FIX JOIN
+      </a>
+      <p class="mt-4 text-sm text-gray-200">Hubungi admin untuk info pembayaran dan fasilitas lengkap.</p>
+    </section>
+  </main>
+
+  <!-- Sticky Footer CTA -->
+  <a href="https://wa.me/6287753277584?text=Halo%20admin%20Daylia%20Minyu,%20saya%20mau%20join" target="_blank" class="fixed bottom-4 right-4 z-50 px-6 py-3 bg-secondary text-white font-extrabold rounded-full shadow-2xl flex items-center space-x-2 text-lg hover:bg-green-600 transition duration-300 animate-pulseShadow">
+    <span>💬 Chat Admin &amp; Join</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-gray-300 text-center p-4 mt-12">
+    <p>&copy; Daylia Minyu (@DayliaMinyu00). All Rights Reserved.</p>
+    <p>Payment info &amp; lainnya langsung hubungi admin ke WhatsApp: 087753277584.</p>
+  </footer>
+
+  <!-- JavaScript for Interactivity -->
+  <script>
+    // 1. Member Counter Animation
+    let count = 0;
+    let target = 30250;
+    let speed = 2; 
+    let counter = document.getElementById("counter");
+
+    function updateCounter() {
+      if (count < target) {
+        count += Math.floor(Math.random() * 300) + 1;
+        if (count > target) count = target;
+        counter.textContent = count.toLocaleString('id-ID');
+        setTimeout(updateCounter, speed);
+      }
+    }
+    updateCounter();
+
+    // 2. Confetti on Load
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+          });
+        }
+      }, 1000);
+    });
+
+    // 3. Testimonial Slider
+    let currentIndex = 0;
+    const slides = document.getElementById('testimonial-slides');
+    const totalSlides = slides.children.length;
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }, 3500);
+
+    // 4. Floating Chat Rotation
+    const chats = [
+      document.getElementById("chat1"),
+      document.getElementById("chat2"),
+      document.getElementById("chat3"),
+      document.getElementById("chat4"),
+      document.getElementById("chat5")
+    ];
+    let currentChat = 0;
+
+    function showChat() {
+      chats.forEach((chat, index) => {
+        chat.style.display = index === currentChat ? "block" : "none";
+      });
+      currentChat = (currentChat + 1) % chats.length;
+    }
+
+    showChat(); 
+    setInterval(showChat, 3500);
+
+    // 5. FAQ Toggle
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const arrow = button.querySelector('span');
+      const isActive = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+      document.querySelectorAll('.faq-answer').forEach(ans => {
+        ans.style.maxHeight = '0px';
+        ans.previousElementSibling.querySelector('span').style.transform = 'rotate(0deg)';
+      });
+
+      if (!isActive) {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        arrow.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // 6. Countdown Timer Logic
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 1);
+
+    const countdown = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        countdown.textContent = "Promo telah berakhir!";
+        countdown.style.color = "#999";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      countdown.textContent = `${days} hari ${hrs} jam ${mins} menit ${secs} detik`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
